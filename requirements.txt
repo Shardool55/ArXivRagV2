@@ -1,0 +1,11 @@
+streamlit
+chromadb
+sentence-transformers
+arxiv
+groq
+rank_bm25
+torch
+transformers
+pydantic
+scipy
+accelerate
