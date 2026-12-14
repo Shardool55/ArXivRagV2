@@ -37,14 +37,27 @@ A robust Retrieval-Augmented Generation (RAG) application that dynamically fetch
     ```bash
     pip install -r requirements.txt
     ```
-    *(Note: PyTorch is explicitly installed targeting the CPU index logic if GPU overhead isn't available).*
-3.  **Config Setup (`config.py`)**:
-    *   Update `GROQ_API_KEY` to your specific Groq Key.
-    *   Update `ARXIV_QUERY` to target the specific CS research domains.
+    `requirements.txt` is exported from `uv.lock` and pins the full dependency set, including CPU-only PyTorch. After changing dependencies, update the lock and export with:
+    ```bash
+    uv lock --python 3.12
+    uv export --format requirements-txt --no-emit-project --emit-index-url --output-file requirements.txt
+    ```
+3.  **Configure the Groq API key**:
+    *   For local development, set `GROQ_API_KEY` in a `.env` file.
+    *   On Streamlit Community Cloud, add `GROQ_API_KEY = "your-key"` in the app's Secrets settings.
+    *   Never commit the key to source control.
+    *   Update `ARXIV_QUERY` in `config.py` to target the desired research domain.
 4.  **Run Application**:
     ```bash
     streamlit run app.py
     ```
+
+## Deploying to Streamlit Community Cloud
+
+1. Push the repository to GitHub.
+2. Create a Streamlit Community Cloud app from the repository, select the desired branch, set the main file to `app.py`, and choose Python 3.12.
+3. Add `GROQ_API_KEY` under the app's Secrets settings, then deploy.
+4. Use **Initialize / Update Knowledge Base** in the sidebar after the app starts. The Chroma database is stored on local disk, so it may need to be rebuilt after a Cloud restart.
 
 ## 📚 Usage Workflow
 

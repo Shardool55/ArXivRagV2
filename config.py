@@ -1,5 +1,6 @@
 import os
 from dotenv import load_dotenv
+import streamlit as st
 
 load_dotenv()
 
@@ -13,4 +14,9 @@ MAX_RESULTS = 100
 
 # Hallucination Detection defaults
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
+if not GROQ_API_KEY:
+	try:
+		GROQ_API_KEY = st.secrets["GROQ_API_KEY"]
+	except (FileNotFoundError, KeyError):
+		GROQ_API_KEY = None
 GROQ_MODEL = "llama-3.3-70b-versatile"

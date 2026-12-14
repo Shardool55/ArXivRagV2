@@ -1,12 +1,8 @@
 from groq import Groq
 from config import GROQ_API_KEY, GROQ_MODEL
-import torch
-from transformers import pipeline
 import json
 
 from sentence_transformers import CrossEncoder
-import torch
-import json
 import numpy as np
 
 # Global reference to avoid repeated memory loading
