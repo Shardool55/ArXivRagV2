@@ -19,4 +19,4 @@ if not GROQ_API_KEY:
 		GROQ_API_KEY = st.secrets["GROQ_API_KEY"]
 	except (FileNotFoundError, KeyError):
 		GROQ_API_KEY = None
-GROQ_MODEL = "llama-3.3-70b-versatile"
+GROQ_MODEL = "openai/gpt-oss-20b"
