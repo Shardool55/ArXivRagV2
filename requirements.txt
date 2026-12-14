@@ -1,11 +1,12 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
 streamlit
 chromadb
 sentence-transformers
 arxiv
 groq
 rank_bm25
-torch
+torch==2.7.1+cpu
 transformers
-pydantic
 scipy
-accelerate
+PyPDF2
+python-dotenv
